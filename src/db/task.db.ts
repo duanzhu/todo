@@ -113,7 +113,6 @@ export async function selectDailyCount(date: string): Promise<number> {
     .select<{ total: number }[]>(
       `SELECT COUNT(*) as total FROM task
         WHERE (start_at IS NULL OR start_at <= ?1)
-        AND (end_at IS NULL OR end_at >= ?1)
         AND status IN (1, 3)`,
       [date],
     )
@@ -151,15 +150,25 @@ export async function selectTodo(query: TaskTodoQuery): Promise<Task[]> {
   );
 }
 
-export async function selectDaily(date: string): Promise<Task[]> {
+export async function selectDaily(
+  date: string,
+  overdue: boolean = false,
+): Promise<Task[]> {
   const db = await getDb();
-  return db.select<Task[]>(
-    `SELECT id, title, priority, description, status, pinned, start_at as startAt, due_at as dueAt, end_at as endAt, tags, created_at as createdAt, updated_at as updatedAt FROM task
+  return overdue
+    ? db.select<Task[]>(
+        `SELECT id, title, priority, description, status, pinned, start_at as startAt, due_at as dueAt, end_at as endAt, tags, created_at as createdAt, updated_at as updatedAt FROM task
+      WHERE (start_at IS NULL OR start_at <= ?1)
+      AND status IN (1, 3)`,
+        [date],
+      )
+    : db.select<Task[]>(
+        `SELECT id, title, priority, description, status, pinned, start_at as startAt, due_at as dueAt, end_at as endAt, tags, created_at as createdAt, updated_at as updatedAt FROM task
       WHERE (start_at IS NULL OR start_at <= ?1)
       AND (due_at IS NULL OR due_at >= ?1)
       AND status IN (1, 3)`,
-    [date],
-  );
+        [date],
+      );
 }
 
 export async function selectEnded(query: TaskEndedQuery): Promise<Task[]> {

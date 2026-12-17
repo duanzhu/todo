@@ -108,9 +108,8 @@ export async function getTodoTotal(): Promise<number> {
   return selectTodoCount();
 }
 
-export async function getDailyTotal(
-  date: string = formatDate(),
-): Promise<number> {
+export async function getDailyTotal(): Promise<number> {
+  const date: string = formatDate();
   return selectDailyCount(date);
 }
 
@@ -148,7 +147,10 @@ export async function queryTodo(filter: TodoFilter): Promise<TaskVO[]> {
 }
 
 export async function queryDaily(date: string): Promise<TaskVO[]> {
-  return selectDaily(date).then((rows) => sortTasks(rows).map(toTask));
+  const today: string = formatDate();
+  return selectDaily(date, today === date).then((rows) =>
+    sortTasks(rows).map(toTask),
+  );
 }
 
 export async function queryEnded(filter: EndedFilter): Promise<TaskVO[]> {

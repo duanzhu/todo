@@ -129,8 +129,8 @@ function App() {
   });
 
   const dailyTotalQuery = useQuery({
-    queryKey: ["stats", "daily", selectedDate],
-    queryFn: () => getDailyTotal(selectedDate),
+    queryKey: ["stats", "daily"],
+    queryFn: () => getDailyTotal(),
   });
 
   const todoTagsQuery = useQuery({
