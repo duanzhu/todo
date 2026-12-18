@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useDebounce } from "use-debounce";
 import {
@@ -19,6 +19,7 @@ import { TaskDetail } from "@/components/task/task-detail";
 import { TaskFormDialog } from "@/components/task/task-form-dialog";
 import { TaskDeleteDialog } from "@/components/task/task-delete-dialog";
 import { TaskStatusDialog } from "@/components/task/task-status-dialog";
+import { UpdateButton } from "@/components/update-button";
 import {
   getDailyTotal,
   getEndedTags,
@@ -51,7 +52,6 @@ import {
 import { taskKeys } from "@/lib/query-keys";
 import { formatDate } from "@/utils/date";
 import "@/App.css";
-import { checkForUpdates } from "@/updater";
 
 const TAB_ORDER: TaskTab[] = ["todo", "daily", "ended"];
 
@@ -73,12 +73,6 @@ type FormState = { mode: "create" } | { mode: "edit"; task: TaskVO } | null;
 type StatusAction = { task: TaskVO; status: EndedStatus };
 
 function App() {
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      checkForUpdates(true);
-    }, 2000);
-    return () => clearTimeout(timer);
-  }, []);
   const [activeTab, setActiveTab] = useState<TaskTab>("todo");
   const [todoFilters, setTodoFilters] = useState<TodoFilter>(
     createEmptyTodoFilter,
@@ -366,6 +360,7 @@ function App() {
           </div>
 
           <div className="mt-auto px-2 pb-3 text-center text-[10px] leading-relaxed text-muted-foreground">
+            <UpdateButton />
             <p>{commonStats.total} 个任务</p>
             <p>{commonStats.tagsTotal} 个标签</p>
           </div>
