@@ -101,7 +101,7 @@ export function canModifyTask(task: TaskVO): boolean {
 }
 
 export function isOverdue(task: TaskVO, today = formatDate()): boolean {
-  if (isArchived(task) || !task.dueAt) {
+  if (task.status !== 1 || !task.dueAt) {
     return false;
   }
   return task.dueAt < today;

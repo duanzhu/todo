@@ -113,7 +113,7 @@ export async function selectDailyCount(date: string): Promise<number> {
     .select<{ total: number }[]>(
       `SELECT COUNT(*) as total FROM task
         WHERE (start_at IS NULL OR start_at <= ?1)
-        AND status IN (1, 3)`,
+        AND status = 1`,
       [date],
     )
     .then((res) => Number(res[0]?.total ?? 0));
@@ -159,14 +159,14 @@ export async function selectDaily(
     ? db.select<Task[]>(
         `SELECT id, title, priority, description, status, pinned, start_at as startAt, due_at as dueAt, end_at as endAt, tags, created_at as createdAt, updated_at as updatedAt FROM task
       WHERE (start_at IS NULL OR start_at <= ?1)
-      AND status IN (1, 3)`,
+      AND status = 1`,
         [date],
       )
     : db.select<Task[]>(
         `SELECT id, title, priority, description, status, pinned, start_at as startAt, due_at as dueAt, end_at as endAt, tags, created_at as createdAt, updated_at as updatedAt FROM task
       WHERE (start_at IS NULL OR start_at <= ?1)
       AND (due_at IS NULL OR due_at >= ?1)
-      AND status IN (1, 3)`,
+      AND status = 1`,
         [date],
       );
 }
